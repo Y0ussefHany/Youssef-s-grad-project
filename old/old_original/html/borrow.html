@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>استعارة كتاب - Code Vortex</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* تنسيق إضافي للقائمة */
+        #bookSelect {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        #bookSearch {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <span class="icon">📚</span>
+        <h1>Code Vortex</h1>
+    </div>
+    <nav class="nav-menu">
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">☰</label>
+        <ul>
+            <li><a href="../php/index.php">الرئيسية</a></li>
+            <li><a href="../php/books.php">الكتب</a></li>
+            <li><a href="../php/logout.php">تسجيل الخروج</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>استعارة كتاب</h2>
+
+    <!-- بحث داخل القائمة -->
+    <input type="text" id="bookSearch" placeholder="ابحث عن كتاب...">
+
+    <form action="../php/borrow.php" method="POST">
+        <label>اختر الكتاب</label>
+        <select name="book" id="bookSelect" size="5">
+            <option value="1">تعلم البرمجة</option>
+            <option value="2">تصميم المواقع</option>
+            <option value="3">أساسيات الشبكات</option>
+            <option value="4">هندسة البرمجيات</option>
+            <option value="5">قواعد البيانات</option>
+        </select>
+
+        <button type="submit">استعارة</button>
+    </form>
+</div>
+
+<footer class="footer">
+    <p>Designed by <span class="name">Eng. Youssef Hany</span> © 2026</p>
+</footer>
+
+<script>
+    const searchInput = document.getElementById("bookSearch");
+    const select = document.getElementById("bookSelect");
+    const options = Array.from(select.options);
+
+    searchInput.addEventListener("keyup", function() {
+        const filter = searchInput.value.toLowerCase();
+
+        options.forEach(option => {
+            option.style.display = option.text.toLowerCase().includes(filter) ? "" : "none";
+        });
+    });
+</script>
+
+</body>
+</html>

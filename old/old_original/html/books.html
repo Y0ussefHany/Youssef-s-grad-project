@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>الكتب - Code Vortex</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* تعديل وسط الصفحة */
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            text-align: center; /* خلي النص في النص */
+        }
+
+        /* بحث الكتب */
+        #searchInput {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {background-color: #f9f9f9;}
+
+        tr:hover {background-color: #f1f1f1;}
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <span class="icon">📚</span>
+        <h1>Code Vortex</h1>
+    </div>
+    <nav class="nav-menu">
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">☰</label>
+        <ul>
+            <li><a href="../php/index.php">الرئيسية</a></li>
+            <li><a href="../php/borrow.php">استعارة كتاب</a></li>
+            <li><a href="../php/logout.php">تسجيل الخروج</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>الكتب المتاحة</h2>
+
+    <!-- بحث -->
+    <input type="text" id="searchInput" placeholder="ابحث عن كتاب...">
+
+    <table id="booksTable">
+        <thead>
+            <tr>
+                <th>رقم الكتاب</th>
+                <th>اسم الكتاب</th>
+                <th>المؤلف</th>
+                <th>الحالة</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>تعلم البرمجة</td>
+                <td>أحمد علي</td>
+                <td>متاح</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>تصميم المواقع</td>
+                <td>محمود سعيد</td>
+                <td>مستعار</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>أساسيات الشبكات</td>
+                <td>هشام عبد الله</td>
+                <td>متاح</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<footer class="footer">
+    <p>Designed by <span class="name">Eng. Youssef Hany</span> © 2026</p>
+</footer>
+
+<!-- JavaScript للبحث -->
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const table = document.getElementById("booksTable").getElementsByTagName("tbody")[0];
+
+    searchInput.addEventListener("keyup", function() {
+        let filter = searchInput.value.toLowerCase();
+        let rows = table.getElementsByTagName("tr");
+
+        for (let i = 0; i < rows.length; i++) {
+            let td = rows[i].getElementsByTagName("td")[1]; // اسم الكتاب
+            if (td) {
+                let textValue = td.textContent || td.innerText;
+                rows[i].style.display = textValue.toLowerCase().includes(filter) ? "" : "none";
+            }
+        }
+    });
+</script>
+
+</body>
+</html> 

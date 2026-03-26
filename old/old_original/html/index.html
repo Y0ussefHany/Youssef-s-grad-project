@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>الرئيسية - Code Vortex</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: url('../images/a_digital_photograph_showcases_the_homepage_of_a_l.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* الهيدر */
+.header {
+    background: rgba(30,58,95,0.85);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+.header .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.header .icon {
+    font-size: 30px;
+    margin-right: 10px;
+}
+.header nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    transition:0.3s;
+}
+.header nav a:hover { color:#74ebd5; }
+
+/* الكونتينر */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 60px auto;
+    text-align: center;
+    color: #fff;
+}
+
+/* كروت الكتب */
+.books-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.book-card {
+    width: 220px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: white;
+    color: #1e3a5f;
+}
+
+.book-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.book-card h3 {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+}
+
+/* الفوتر */
+.footer {
+    background: rgba(30,58,95,0.85);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        <span class="icon">📚</span>
+        <h1>Code Vortex</h1>
+    </div>
+    <nav class="nav-menu">
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">☰</label>
+        <ul>
+            <li><a href="../php/index.php">الرئيسية</a></li>
+            <li><a href="../php/books.php">الكتب</a></li>
+            <li><a href="../php/borrow.php">استعارة كتاب</a></li>
+            <li><a href="../php/logout.php">تسجيل الخروج</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>مرحبًا بك في مكتبة Code Vortex</h2>
+    <p>واجهة جذابة للعرض والديزاين فقط</p>
+
+    <div class="books-grid">
+        <div class="book-card">
+            <img src="../images/book1.jpg" alt="تعلم البرمجة">
+            <h3>تعلم البرمجة</h3>
+        </div>
+        <div class="book-card">
+            <img src="../images/book2.jpg" alt="تصميم المواقع">
+            <h3>تصميم المواقع</h3>
+        </div>
+        <div class="book-card">
+            <img src="../images/book3.jpg" alt="أساسيات الشبكات">
+            <h3>أساسيات الشبكات</h3>
+        </div>
+        <div class="book-card">
+            <img src="../images/book4.jpg" alt="قواعد البيانات">
+            <h3>قواعد البيانات</h3>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>Designed by <span class="name">Eng. Youssef Hany</span> © 2026</p>
+</footer>
+
+</body>
+</html> 
